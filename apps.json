@@ -1,0 +1,15 @@
+{
+  "serviceAccount": "project-0049c3c0-3d29-4677-8ce-89ca4571d722.json",
+  "apps": {
+    "clima": {
+      "name": "Pascal Clima",
+      "package": "es.pascalapps.weather",
+      "project": "~/Projects/pascal-weather",
+      "buildTask": ":app:bundleRelease",
+      "aab": "app/build/outputs/bundle/release/app-release.aab",
+      "gradleFile": "app/build.gradle.kts",
+      "releaseNotes": "app/src/main/play/release-notes",
+      "languages": ["es-ES", "en-GB", "en-US", "fr-FR", "de-DE", "pt-PT"]
+    }
+  }
+}

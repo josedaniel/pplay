@@ -1,0 +1,9 @@
+{
+  "name": "pascal-play",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CLI para publicar las apps de Pascal Apps en Google Play",
+  "type": "module",
+  "bin": { "pplay": "bin/pplay.mjs" },
+  "engines": { "node": ">=22" }
+}
