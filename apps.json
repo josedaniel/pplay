@@ -19,6 +19,7 @@
       "aab": "app/build/outputs/bundle/release/app-release.aab",
       "gradleFile": "app/build.gradle.kts",
       "releaseNotes": "app/src/main/play/release-notes",
+      "listings": "app/src/main/play/listings",
       "languages": ["en-US", "es-ES", "fr-FR", "de-DE", "pt-PT"]
     }
   }

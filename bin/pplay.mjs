@@ -2,7 +2,7 @@
 // pplay: publica las apps de Pascal Apps en Google Play. Ejecuta «pplay ayuda» para ver el uso.
 
 import { parseArgs } from 'node:util';
-import { apps, promote, publish, status } from '../lib/commands.mjs';
+import { apps, listing, promote, publish, status } from '../lib/commands.mjs';
 import { loadConfig } from '../lib/config.mjs';
 import { c, error, failOpenStep } from '../lib/log.mjs';
 
@@ -12,6 +12,7 @@ ${c.bold('Uso')}
   pplay status <app>                      Qué versión hay en cada pista
   pplay publish <app> [opciones]          Sube el AAB y lo publica en una pista
   pplay promote <app> --to <pista> [...]  Pasa una versión de una pista a otra
+  pplay listing <app> [opciones]          Sube la ficha de la tienda (textos e imágenes)
   pplay apps                              Apps de apps.json y si la cuenta tiene acceso
 
 ${c.bold('publish')}
@@ -22,6 +23,7 @@ ${c.bold('publish')}
   --status <estado>   completed (por defecto) o draft
   --rollout <0-1>     Despliegue gradual (p. ej. 0.2 o 20%)
   --dry-run           Comprueba todo sin subir ni publicar
+  --no-review         Confirma sin enviar a revisión (se envía luego desde Play Console)
   --yes               No pide confirmación para producción
   --verbose           Muestra las notas de versión
 
@@ -31,13 +33,18 @@ ${c.bold('promote')}
   --version <code>    versionCode concreto (por defecto, el más alto de la pista de origen)
   --notes <carpeta>   Notas nuevas; por defecto se copian las de la pista de origen
   --project-notes     Notas nuevas desde la carpeta del proyecto (releaseNotes de apps.json)
-  --rollout, --status, --yes   Como en publish
+  --rollout, --status, --no-review, --yes   Como en publish
+
+${c.bold('listing')}
+  --listings <carpeta>  Otra carpeta de fichas (<idioma>/title.txt, graphics/…)
+  --dry-run             Muestra qué cambiaría sin tocar nada
+  --no-review, --verbose  Como en publish
 
 <app> es el alias de apps.json (p. ej. clima) o el nombre del paquete.
 La clave de la cuenta de servicio sale de apps.json (serviceAccount) o de PPLAY_KEY.`;
 
-const COMMANDS = { status, publish, promote, apps };
-const ALIASES = { ayuda: 'help', '-h': 'help', '--help': 'help', estado: 'status', publicar: 'publish', promocionar: 'promote' };
+const COMMANDS = { status, publish, promote, listing, apps };
+const ALIASES = { ayuda: 'help', '-h': 'help', '--help': 'help', estado: 'status', publicar: 'publish', promocionar: 'promote', ficha: 'listing' };
 
 async function main() {
   const { values, positionals } = parseArgs({
@@ -48,6 +55,8 @@ async function main() {
       aab: { type: 'string' },
       notes: { type: 'string' },
       'project-notes': { type: 'boolean' },
+      listings: { type: 'string' },
+      'no-review': { type: 'boolean' },
       status: { type: 'string' },
       rollout: { type: 'string' },
       from: { type: 'string' },

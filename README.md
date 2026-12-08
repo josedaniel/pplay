@@ -18,6 +18,8 @@ pplay publish clima --build                  # compila y publica en alpha (prueb
 pplay publish clima --dry-run                # comprueba todo sin subir nada
 pplay promote clima --to production          # de alpha a producción (pide confirmación)
 pplay promote clima --to production --rollout 20%
+pplay listing pascal --dry-run               # qué cambiaría en la ficha de la tienda
+pplay listing pascal                         # sube textos e imágenes de la ficha
 pplay ayuda
 ```
 
@@ -30,6 +32,29 @@ pplay ayuda
 6. Valida y confirma la edición.
 
 Si algo falla o se pulsa Ctrl+C, borra la edición.
+
+`listing` sube la ficha de la tienda desde la carpeta `listings` (la estructura de Gradle Play Publisher):
+
+```
+listings/<idioma>/title.txt               máx. 30 caracteres
+listings/<idioma>/short-description.txt   máx. 80
+listings/<idioma>/full-description.txt    máx. 4000
+listings/<idioma>/video-url.txt           opcional
+listings/<idioma>/graphics/icon/*.png                   512 × 512
+listings/<idioma>/graphics/feature-graphic/*.png        1024 × 500
+listings/<idioma>/graphics/phone-screenshots/*.png      en orden alfabético
+listings/<idioma>/graphics/seven-inch-screenshots/*.png
+listings/<idioma>/graphics/ten-inch-screenshots/*.png
+```
+
+Compara con lo que hay en Play y solo cambia lo distinto. Los textos de un idioma se sustituyen
+enteros (un archivo que falta deja el campo vacío). Las imágenes de un tipo se sustituyen todas si no
+coinciden (sha256 y orden). Si un tipo no tiene carpeta, no se toca, y tampoco los idiomas que solo
+están en Play.
+
+Si Play responde que los cambios no se pueden enviar a revisión automáticamente (pasa cuando hay
+cambios pendientes hechos a mano en Play Console), repite con `--no-review` y envíalos desde
+Play Console → Resumen de la publicación. Vale para `publish`, `promote` y `listing`.
 
 Todas las peticiones tienen un tiempo de espera y se reintentan ante fallos de red, 429 y 5xx.
 
@@ -45,14 +70,23 @@ Todas las peticiones tienen un tiempo de espera y se reintentan ante fallos de r
 | `aab` | Ruta del AAB. |
 | `gradleFile` | De aquí se leen `versionCode` y `versionName`. |
 | `releaseNotes` | Carpeta con `<idioma>/default.txt`. |
-| `languages` | Idiomas obligatorios. |
+| `listings` | Carpeta de la ficha de la tienda (opcional, para `listing`). |
+| `languages` | Idiomas obligatorios en las notas y en la ficha. |
 
-Las rutas de `aab`, `gradleFile` y `releaseNotes` son relativas al proyecto.
+Las rutas de `aab`, `gradleFile`, `releaseNotes` y `listings` son relativas al proyecto.
 
 Para añadir una app:
 1. Añádela en `apps.json`.
 2. Da permisos a la cuenta de servicio en esa app desde Play Console → Usuarios y permisos.
 3. Ejecuta `pplay apps` para comprobarlo.
+
+Si `pplay apps` dice «Package not found», puede que la app aún no exista. La API no puede crear apps
+ni hacer la primera subida. Hay que hacerlo a mano en Play Console:
+1. **Crear app**: nombre, idioma predeterminado, app o juego, gratis o de pago, y aceptar las declaraciones.
+2. Subir a mano el primer AAB a una pista de prueba (por ejemplo, prueba interna o cerrada). Puede quedarse en borrador.
+3. Dar permisos a la cuenta de servicio en esa app (Usuarios y permisos).
+
+A partir de ahí, `pplay listing` y `pplay publish` se encargan del resto.
 
 ## La clave
 
