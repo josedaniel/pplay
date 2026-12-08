@@ -82,12 +82,15 @@ Para añadir una app:
 3. Ejecuta `pplay apps` para comprobarlo.
 
 Si `pplay apps` dice «Package not found», puede que la app aún no exista. La API no puede crear apps
-ni hacer la primera subida. Hay que hacerlo a mano en Play Console:
-1. **Crear app**: nombre, idioma predeterminado, app o juego, gratis o de pago, y aceptar las declaraciones.
-2. Subir a mano el primer AAB a una pista de prueba (por ejemplo, prueba interna o cerrada). Puede quedarse en borrador.
-3. Dar permisos a la cuenta de servicio en esa app (Usuarios y permisos).
+ni darse permisos. Hay que hacerlo en Play Console:
+1. **Crear app**: nombre, paquete, idioma predeterminado, app o juego, gratis o de pago, y aceptar las declaraciones.
+2. Dar permisos a la cuenta de servicio en esa app (Usuarios y permisos → la cuenta → Agregar app).
 
-A partir de ahí, `pplay listing` y `pplay publish` se encargan del resto.
+El primer AAB ya se puede subir con `pplay publish` (antes había que subirlo a mano).
+
+A partir de ahí, `pplay listing` y `pplay publish` se encargan del resto. Mientras la app no se haya
+publicado nunca, Play solo acepta versiones en borrador: usa `pplay publish <app> --status draft` y
+lanza la primera desde Play Console cuando el panel no tenga tareas pendientes.
 
 ## La clave
 
