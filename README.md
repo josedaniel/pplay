@@ -25,6 +25,7 @@ pplay ayuda
 
 `publish`:
 1. Comprueba el AAB. Si el `build.gradle.kts` es más reciente que el AAB, pide recompilar.
+   Si está firmado con la clave de debug, no sigue (mira la firma con `keytool`, del JDK).
 2. Comprueba que estén las notas de todos los idiomas, con 500 caracteres como máximo.
 3. Abre una edición en Play.
 4. Sube el bundle con la subida reanudable, en trozos de 2 MB con progreso. Si un trozo falla, sigue desde donde se quedó. Si ese versionCode ya estaba subido con el mismo contenido, no lo vuelve a subir.
