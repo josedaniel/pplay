@@ -10,6 +10,16 @@
       "gradleFile": "app/build.gradle.kts",
       "releaseNotes": "app/src/main/play/release-notes",
       "languages": ["es-ES", "en-GB", "en-US", "fr-FR", "de-DE", "pt-PT"]
+    },
+    "pascal": {
+      "name": "Pascal: Personal Productivity",
+      "package": "es.pascalapps.ideas",
+      "project": "~/Projects/pascal-ideas-train",
+      "buildTask": ":app:bundleRelease",
+      "aab": "app/build/outputs/bundle/release/app-release.aab",
+      "gradleFile": "app/build.gradle.kts",
+      "releaseNotes": "app/src/main/play/release-notes",
+      "languages": ["en-US", "es-ES", "fr-FR", "de-DE", "pt-PT"]
     }
   }
 }
