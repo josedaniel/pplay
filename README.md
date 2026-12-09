@@ -1,109 +1,109 @@
 # pplay
 
-CLI para publicar las apps de Pascal Apps en Google Play con la Google Play Developer API.
-Node ≥ 22, sin dependencias.
+CLI to publish Pascal Apps apps to Google Play using the Google Play Developer API.
+Node ≥ 22, no dependencies.
 
-## Instalación
+## Installation
 
 ```sh
 ln -sf "$PWD/bin/pplay.mjs" ~/.local/bin/pplay
 ```
 
-## Uso
+## Usage
 
 ```sh
-pplay apps                                   # apps de apps.json y si la cuenta tiene acceso
-pplay status clima                           # qué versión hay en cada pista
-pplay publish clima --build                  # compila y publica en alpha (prueba cerrada)
-pplay publish clima --dry-run                # comprueba todo sin subir nada
-pplay promote clima --to production          # de alpha a producción (pide confirmación)
+pplay apps                                   # apps in apps.json and whether the account has access
+pplay status clima                           # which version is on each track
+pplay publish clima --build                  # build and publish to alpha (closed testing)
+pplay publish clima --dry-run                # check everything without uploading anything
+pplay promote clima --to production          # from alpha to production (asks for confirmation)
 pplay promote clima --to production --rollout 20%
-pplay listing pascal --dry-run               # qué cambiaría en la ficha de la tienda
-pplay listing pascal                         # sube textos e imágenes de la ficha
-pplay details pascal                         # correo y web de contacto (details de apps.json)
-pplay ayuda
+pplay listing pascal --dry-run               # what would change in the store listing
+pplay listing pascal                         # upload listing texts and images
+pplay details pascal                         # contact email and website (details in apps.json)
+pplay help
 ```
 
 `publish`:
-1. Comprueba el AAB. Si el `build.gradle.kts` es más reciente que el AAB, pide recompilar.
-   Si está firmado con la clave de debug, no sigue (mira la firma con `keytool`, del JDK).
-2. Comprueba que estén las notas de todos los idiomas, con 500 caracteres como máximo.
-3. Abre una edición en Play.
-4. Sube el bundle con la subida reanudable, en trozos de 2 MB con progreso. Si un trozo falla, sigue desde donde se quedó. Si ese versionCode ya estaba subido con el mismo contenido, no lo vuelve a subir.
-5. Asigna la versión a la pista con sus notas.
-6. Valida y confirma la edición.
+1. Checks the AAB. If `build.gradle.kts` is newer than the AAB, it asks you to rebuild.
+   If it is signed with the debug key, it stops (it reads the signature with `keytool`, from the JDK).
+2. Checks that release notes exist for every language, at most 500 characters each.
+3. Opens an edit on Play.
+4. Uploads the bundle with the resumable upload, in 2 MB chunks with progress. If a chunk fails, it resumes where it left off. If that versionCode was already uploaded with the same content, it doesn't upload it again.
+5. Assigns the release to the track with its notes.
+6. Validates and commits the edit.
 
-Si algo falla o se pulsa Ctrl+C, borra la edición.
+If anything fails or you press Ctrl+C, it deletes the edit.
 
-`listing` sube la ficha de la tienda desde la carpeta `listings` (la estructura de Gradle Play Publisher):
+`listing` uploads the store listing from the `listings` folder (the Gradle Play Publisher layout):
 
 ```
-listings/<idioma>/title.txt               máx. 30 caracteres
-listings/<idioma>/short-description.txt   máx. 80
-listings/<idioma>/full-description.txt    máx. 4000
-listings/<idioma>/video-url.txt           opcional
-listings/<idioma>/graphics/icon/*.png                   512 × 512
-listings/<idioma>/graphics/feature-graphic/*.png        1024 × 500
-listings/<idioma>/graphics/phone-screenshots/*.png      en orden alfabético
-listings/<idioma>/graphics/seven-inch-screenshots/*.png
-listings/<idioma>/graphics/ten-inch-screenshots/*.png
+listings/<language>/title.txt               max. 30 characters
+listings/<language>/short-description.txt   max. 80
+listings/<language>/full-description.txt    max. 4000
+listings/<language>/video-url.txt           optional
+listings/<language>/graphics/icon/*.png                   512 × 512
+listings/<language>/graphics/feature-graphic/*.png        1024 × 500
+listings/<language>/graphics/phone-screenshots/*.png      in alphabetical order
+listings/<language>/graphics/seven-inch-screenshots/*.png
+listings/<language>/graphics/ten-inch-screenshots/*.png
 ```
 
-Compara con lo que hay en Play y solo cambia lo distinto. Los textos de un idioma se sustituyen
-enteros (un archivo que falta deja el campo vacío). Las imágenes de un tipo se sustituyen todas si no
-coinciden (sha256 y orden). Si un tipo no tiene carpeta, no se toca, y tampoco los idiomas que solo
-están en Play.
+It compares with what is on Play and only changes what differs. A language's texts are replaced
+as a whole (a missing file leaves the field empty). All images of a type are replaced if they don't
+match (sha256 and order). If a type has no folder, it isn't touched, and neither are languages that
+only exist on Play.
 
-Si Play responde que los cambios no se pueden enviar a revisión automáticamente (pasa cuando hay
-cambios pendientes hechos a mano en Play Console), repite con `--no-review` y envíalos desde
-Play Console → Resumen de la publicación. Vale para `publish`, `promote` y `listing`.
+If Play responds that the changes can't be sent for review automatically (this happens when there
+are pending changes made by hand in Play Console), run again with `--no-review` and send them from
+Play Console → Publishing overview. This works for `publish`, `promote` and `listing`.
 
-Todas las peticiones tienen un tiempo de espera y se reintentan ante fallos de red, 429 y 5xx.
+Every request has a timeout and is retried on network failures, 429 and 5xx.
 
-## Configuración
+## Configuration
 
-`apps.json` define cada app:
+`apps.json` defines each app:
 
-| Campo | Qué es |
+| Field | What it is |
 |---|---|
-| `package` | Nombre del paquete. |
-| `project` | Carpeta del proyecto. |
-| `buildTask` | Tarea de Gradle para `--build`. |
-| `aab` | Ruta del AAB. |
-| `gradleFile` | De aquí se leen `versionCode` y `versionName`. |
-| `releaseNotes` | Carpeta con `<idioma>/default.txt`. |
-| `listings` | Carpeta de la ficha de la tienda (opcional, para `listing`). |
-| `languages` | Idiomas obligatorios en las notas y en la ficha. |
-| `details` | Contacto de la tienda para `details`: `contactEmail`, `contactWebsite`, `contactPhone`, `defaultLanguage` (opcional). |
+| `package` | Package name. |
+| `project` | Project folder. |
+| `buildTask` | Gradle task for `--build`. |
+| `aab` | Path to the AAB. |
+| `gradleFile` | `versionCode` and `versionName` are read from here. |
+| `releaseNotes` | Folder with `<language>/default.txt`. |
+| `listings` | Store listing folder (optional, for `listing`). |
+| `languages` | Required languages for the notes and the listing. |
+| `details` | Store contact info for `details`: `contactEmail`, `contactWebsite`, `contactPhone`, `defaultLanguage` (optional). |
 
-`details` cambia lo que la API permite de «Configuración de la tienda»: el contacto y el idioma
-predeterminado. La categoría, la política de privacidad y las declaraciones de «Contenido de la app»
-no están en la API: se rellenan en Play Console.
+`details` changes what the API allows in "Store settings": contact info and the default language.
+Category, privacy policy and the "App content" declarations aren't in the API: fill them in
+Play Console.
 
-Las rutas de `aab`, `gradleFile`, `releaseNotes` y `listings` son relativas al proyecto.
+The `aab`, `gradleFile`, `releaseNotes` and `listings` paths are relative to the project.
 
-Para añadir una app:
-1. Añádela en `apps.json`.
-2. Da permisos a la cuenta de servicio en esa app desde Play Console → Usuarios y permisos.
-3. Ejecuta `pplay apps` para comprobarlo.
+To add an app:
+1. Add it to `apps.json`.
+2. Grant the service account access to that app in Play Console → Users and permissions.
+3. Run `pplay apps` to check it.
 
-Si `pplay apps` dice «Package not found», puede que la app aún no exista. La API no puede crear apps
-ni darse permisos. Hay que hacerlo en Play Console:
-1. **Crear app**: nombre, paquete, idioma predeterminado, app o juego, gratis o de pago, y aceptar las declaraciones.
-2. Dar permisos a la cuenta de servicio en esa app (Usuarios y permisos → la cuenta → Agregar app).
+If `pplay apps` says "Package not found", the app may not exist yet. The API can't create apps
+or grant itself permissions. Do it in Play Console:
+1. **Create app**: name, package, default language, app or game, free or paid, and accept the declarations.
+2. Grant the service account access to that app (Users and permissions → the account → Add app).
 
-El primer AAB ya se puede subir con `pplay publish` (antes había que subirlo a mano).
+The first AAB can now be uploaded with `pplay publish` (it used to require a manual upload).
 
-A partir de ahí, `pplay listing` y `pplay publish` se encargan del resto. Mientras la app no se haya
-publicado nunca, Play solo acepta versiones en borrador: usa `pplay publish <app> --status draft` y
-lanza la primera desde Play Console cuando el panel no tenga tareas pendientes.
+From there, `pplay listing` and `pplay publish` take care of the rest. Until the app has been
+published for the first time, Play only accepts draft releases: use `pplay publish <app> --status draft`
+and roll out the first one from Play Console once the dashboard has no pending tasks.
 
-## La clave
+## The key
 
-La clave JSON de la cuenta de servicio está en esta carpeta (`serviceAccount` en `apps.json`, o la
-variable `PPLAY_KEY`). Es un secreto: `.gitignore` la excluye, y no debe subirse a ningún sitio.
+The service account JSON key lives in this folder (`serviceAccount` in `apps.json`, or the
+`PPLAY_KEY` environment variable). It is a secret: `.gitignore` excludes it, and it must never be uploaded anywhere.
 
-## Límites
+## Limitations
 
-- La API no dice si se cumple lo de los 12 testers durante 14 días para pasar a producción.
-- Con la publicación gestionada desactivada, lo que se confirma se envía a revisión y sale cuando Google lo aprueba.
+- The API doesn't report whether the 12-testers-for-14-days requirement for production is met.
+- With managed publishing off, whatever is committed is sent for review and goes live once Google approves it.

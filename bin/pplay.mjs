@@ -1,55 +1,55 @@
 #!/usr/bin/env node
-// pplay: publica las apps de Pascal Apps en Google Play. Ejecuta «pplay ayuda» para ver el uso.
+// pplay: publishes Pascal Apps apps to Google Play. Run "pplay help" for usage.
 
 import { parseArgs } from 'node:util';
 import { apps, details, listing, promote, publish, status } from '../lib/commands.mjs';
 import { loadConfig } from '../lib/config.mjs';
 import { c, error, failOpenStep } from '../lib/log.mjs';
 
-const HELP = `${c.bold('pplay')} — publica las apps de Pascal Apps en Google Play
+const HELP = `${c.bold('pplay')} — publishes Pascal Apps apps to Google Play
 
-${c.bold('Uso')}
-  pplay status <app>                      Qué versión hay en cada pista
-  pplay publish <app> [opciones]          Sube el AAB y lo publica en una pista
-  pplay promote <app> --to <pista> [...]  Pasa una versión de una pista a otra
-  pplay listing <app> [opciones]          Sube la ficha de la tienda (textos e imágenes)
-  pplay details <app> [opciones]          Correo, web y teléfono de contacto e idioma predeterminado
-  pplay apps                              Apps de apps.json y si la cuenta tiene acceso
+${c.bold('Usage')}
+  pplay status <app>                      Which version is on each track
+  pplay publish <app> [options]           Uploads the AAB and publishes it to a track
+  pplay promote <app> --to <track> [...]  Moves a release from one track to another
+  pplay listing <app> [options]           Uploads the store listing (texts and images)
+  pplay details <app> [options]           Contact email, website, phone and default language
+  pplay apps                              Apps in apps.json and whether the account has access
 
 ${c.bold('publish')}
-  --track <pista>     alpha (prueba cerrada, por defecto), beta, internal, production…
-  --build             Compila antes con Gradle (buildTask de apps.json)
-  --aab <ruta>        Otro AAB en lugar del de apps.json
-  --notes <carpeta>   Otra carpeta de notas (<idioma>/default.txt)
-  --status <estado>   completed (por defecto) o draft
-  --rollout <0-1>     Despliegue gradual (p. ej. 0.2 o 20%)
-  --dry-run           Comprueba todo sin subir ni publicar
-  --no-review         Confirma sin enviar a revisión (se envía luego desde Play Console)
-  --yes               No pide confirmación para producción
-  --verbose           Muestra las notas de versión
+  --track <track>     alpha (closed testing, default), beta, internal, production…
+  --build             Build with Gradle first (buildTask from apps.json)
+  --aab <path>        A different AAB instead of the one in apps.json
+  --notes <folder>    A different notes folder (<language>/default.txt)
+  --status <status>   completed (default) or draft
+  --rollout <0-1>     Staged rollout (e.g. 0.2 or 20%)
+  --dry-run           Check everything without uploading or publishing
+  --no-review         Commit without sending for review (send it later from Play Console)
+  --yes               Don't ask for confirmation for production
+  --verbose           Show the release notes
 
 ${c.bold('promote')}
-  --from <pista>      Pista de origen (alpha por defecto)
-  --to <pista>        Pista de destino (obligatoria)
-  --version <code>    versionCode concreto (por defecto, el más alto de la pista de origen)
-  --notes <carpeta>   Notas nuevas; por defecto se copian las de la pista de origen
-  --project-notes     Notas nuevas desde la carpeta del proyecto (releaseNotes de apps.json)
-  --rollout, --status, --no-review, --yes   Como en publish
+  --from <track>      Source track (alpha by default)
+  --to <track>        Target track (required)
+  --version <code>    A specific versionCode (default: the highest in the source track)
+  --notes <folder>    New notes; by default the source track's notes are copied
+  --project-notes     New notes from the project folder (releaseNotes in apps.json)
+  --rollout, --status, --no-review, --yes   Same as publish
 
 ${c.bold('listing')}
-  --listings <carpeta>  Otra carpeta de fichas (<idioma>/title.txt, graphics/…)
-  --dry-run             Muestra qué cambiaría sin tocar nada
-  --no-review, --verbose  Como en publish
+  --listings <folder>   A different listings folder (<language>/title.txt, graphics/…)
+  --dry-run             Show what would change without touching anything
+  --no-review, --verbose  Same as publish
 
 ${c.bold('details')}
-  --email, --website, --phone, --language   Sustituyen a lo que diga details en apps.json
-  --dry-run, --no-review                    Como en publish
+  --email, --website, --phone, --language   Override what details in apps.json says
+  --dry-run, --no-review                    Same as publish
 
-<app> es el alias de apps.json (p. ej. clima) o el nombre del paquete.
-La clave de la cuenta de servicio sale de apps.json (serviceAccount) o de PPLAY_KEY.`;
+<app> is the alias in apps.json (e.g. clima) or the package name.
+The service account key comes from apps.json (serviceAccount) or PPLAY_KEY.`;
 
 const COMMANDS = { status, publish, promote, listing, details, apps };
-const ALIASES = { ayuda: 'help', '-h': 'help', '--help': 'help', estado: 'status', publicar: 'publish', promocionar: 'promote', ficha: 'listing', detalles: 'details' };
+const ALIASES = { '-h': 'help', '--help': 'help' };
 
 async function main() {
   const { values, positionals } = parseArgs({
@@ -84,7 +84,7 @@ async function main() {
     return;
   }
   const run = COMMANDS[cmd];
-  if (!run) throw new Error(`Comando desconocido: ${rawCmd}. Ejecuta «pplay ayuda».`);
+  if (!run) throw new Error(`Unknown command: ${rawCmd}. Run "pplay help".`);
   const cfg = loadConfig();
   if (cmd === 'apps') return run(cfg);
   return run(cfg, alias, values);

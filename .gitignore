@@ -1,4 +1,4 @@
-# Claves de cuentas de servicio de Google: nunca al repositorio.
+# Google service account keys: never commit them.
 project-*.json
 *service-account*.json
 *.p12
