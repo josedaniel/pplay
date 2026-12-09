@@ -2,6 +2,9 @@
 project-*.json
 *service-account*.json
 *.p12
+
+# Local config with your own apps; apps.example.json is the template.
+apps.json
 .env*
 
 node_modules/

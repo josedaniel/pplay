@@ -62,7 +62,7 @@ Every request has a timeout and is retried on network failures, 429 and 5xx.
 
 ## Configuration
 
-`apps.json` defines each app:
+Copy `apps.example.json` to `apps.json` (it is gitignored) and define each app there:
 
 | Field | What it is |
 |---|---|

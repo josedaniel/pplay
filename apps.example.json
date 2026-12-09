@@ -1,0 +1,17 @@
+{
+  "serviceAccount": "service-account.json",
+  "apps": {
+    "myapp": {
+      "name": "My App",
+      "package": "com.example.myapp",
+      "project": "~/Projects/myapp",
+      "buildTask": ":app:bundleRelease",
+      "aab": "app/build/outputs/bundle/release/app-release.aab",
+      "gradleFile": "app/build.gradle.kts",
+      "releaseNotes": "app/src/main/play/release-notes",
+      "listings": "app/src/main/play/listings",
+      "details": { "contactEmail": "support@example.com", "contactWebsite": "https://example.com" },
+      "languages": ["en-US", "es-ES"]
+    }
+  }
+}

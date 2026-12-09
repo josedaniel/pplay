@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// pplay: publishes Pascal Apps apps to Google Play. Run "pplay help" for usage.
+// pplay: publishes Android apps to Google Play. Run "pplay help" for usage.
 
 import { parseArgs } from 'node:util';
 import { apps, details, listing, promote, publish, status } from '../lib/commands.mjs';
 import { loadConfig } from '../lib/config.mjs';
 import { c, error, failOpenStep } from '../lib/log.mjs';
 
-const HELP = `${c.bold('pplay')} — publishes Pascal Apps apps to Google Play
+const HELP = `${c.bold('pplay')} — publishes Android apps to Google Play
 
 ${c.bold('Usage')}
   pplay status <app>                      Which version is on each track
@@ -45,7 +45,7 @@ ${c.bold('details')}
   --email, --website, --phone, --language   Override what details in apps.json says
   --dry-run, --no-review                    Same as publish
 
-<app> is the alias in apps.json (e.g. clima) or the package name.
+<app> is the alias in apps.json (e.g. myapp) or the package name.
 The service account key comes from apps.json (serviceAccount) or PPLAY_KEY.`;
 
 const COMMANDS = { status, publish, promote, listing, details, apps };
