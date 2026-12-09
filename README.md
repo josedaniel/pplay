@@ -1,6 +1,6 @@
 # pplay
 
-CLI to publish Pascal Apps apps to Google Play using the Google Play Developer API.
+CLI to publish Android apps to Google Play using the Google Play Developer API.
 Node ≥ 22, no dependencies.
 
 ## Installation
@@ -13,14 +13,14 @@ ln -sf "$PWD/bin/pplay.mjs" ~/.local/bin/pplay
 
 ```sh
 pplay apps                                   # apps in apps.json and whether the account has access
-pplay status clima                           # which version is on each track
-pplay publish clima --build                  # build and publish to alpha (closed testing)
-pplay publish clima --dry-run                # check everything without uploading anything
-pplay promote clima --to production          # from alpha to production (asks for confirmation)
-pplay promote clima --to production --rollout 20%
-pplay listing pascal --dry-run               # what would change in the store listing
-pplay listing pascal                         # upload listing texts and images
-pplay details pascal                         # contact email and website (details in apps.json)
+pplay status myapp                           # which version is on each track
+pplay publish myapp --build                  # build and publish to alpha (closed testing)
+pplay publish myapp --dry-run                # check everything without uploading anything
+pplay promote myapp --to production          # from alpha to production (asks for confirmation)
+pplay promote myapp --to production --rollout 20%
+pplay listing myapp --dry-run                # what would change in the store listing
+pplay listing myapp                          # upload listing texts and images
+pplay details myapp                          # contact email and website (details in apps.json)
 pplay help
 ```
 
