@@ -2,7 +2,7 @@
 // pplay: publica las apps de Pascal Apps en Google Play. Ejecuta «pplay ayuda» para ver el uso.
 
 import { parseArgs } from 'node:util';
-import { apps, listing, promote, publish, status } from '../lib/commands.mjs';
+import { apps, details, listing, promote, publish, status } from '../lib/commands.mjs';
 import { loadConfig } from '../lib/config.mjs';
 import { c, error, failOpenStep } from '../lib/log.mjs';
 
@@ -13,6 +13,7 @@ ${c.bold('Uso')}
   pplay publish <app> [opciones]          Sube el AAB y lo publica en una pista
   pplay promote <app> --to <pista> [...]  Pasa una versión de una pista a otra
   pplay listing <app> [opciones]          Sube la ficha de la tienda (textos e imágenes)
+  pplay details <app> [opciones]          Correo, web y teléfono de contacto e idioma predeterminado
   pplay apps                              Apps de apps.json y si la cuenta tiene acceso
 
 ${c.bold('publish')}
@@ -40,11 +41,15 @@ ${c.bold('listing')}
   --dry-run             Muestra qué cambiaría sin tocar nada
   --no-review, --verbose  Como en publish
 
+${c.bold('details')}
+  --email, --website, --phone, --language   Sustituyen a lo que diga details en apps.json
+  --dry-run, --no-review                    Como en publish
+
 <app> es el alias de apps.json (p. ej. clima) o el nombre del paquete.
 La clave de la cuenta de servicio sale de apps.json (serviceAccount) o de PPLAY_KEY.`;
 
-const COMMANDS = { status, publish, promote, listing, apps };
-const ALIASES = { ayuda: 'help', '-h': 'help', '--help': 'help', estado: 'status', publicar: 'publish', promocionar: 'promote', ficha: 'listing' };
+const COMMANDS = { status, publish, promote, listing, details, apps };
+const ALIASES = { ayuda: 'help', '-h': 'help', '--help': 'help', estado: 'status', publicar: 'publish', promocionar: 'promote', ficha: 'listing', detalles: 'details' };
 
 async function main() {
   const { values, positionals } = parseArgs({
@@ -56,6 +61,10 @@ async function main() {
       notes: { type: 'string' },
       'project-notes': { type: 'boolean' },
       listings: { type: 'string' },
+      email: { type: 'string' },
+      website: { type: 'string' },
+      phone: { type: 'string' },
+      language: { type: 'string' },
       'no-review': { type: 'boolean' },
       status: { type: 'string' },
       rollout: { type: 'string' },

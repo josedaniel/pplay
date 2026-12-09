@@ -20,6 +20,7 @@ pplay promote clima --to production          # de alpha a producción (pide conf
 pplay promote clima --to production --rollout 20%
 pplay listing pascal --dry-run               # qué cambiaría en la ficha de la tienda
 pplay listing pascal                         # sube textos e imágenes de la ficha
+pplay details pascal                         # correo y web de contacto (details de apps.json)
 pplay ayuda
 ```
 
@@ -73,6 +74,11 @@ Todas las peticiones tienen un tiempo de espera y se reintentan ante fallos de r
 | `releaseNotes` | Carpeta con `<idioma>/default.txt`. |
 | `listings` | Carpeta de la ficha de la tienda (opcional, para `listing`). |
 | `languages` | Idiomas obligatorios en las notas y en la ficha. |
+| `details` | Contacto de la tienda para `details`: `contactEmail`, `contactWebsite`, `contactPhone`, `defaultLanguage` (opcional). |
+
+`details` cambia lo que la API permite de «Configuración de la tienda»: el contacto y el idioma
+predeterminado. La categoría, la política de privacidad y las declaraciones de «Contenido de la app»
+no están en la API: se rellenan en Play Console.
 
 Las rutas de `aab`, `gradleFile`, `releaseNotes` y `listings` son relativas al proyecto.
 

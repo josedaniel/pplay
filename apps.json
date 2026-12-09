@@ -20,6 +20,7 @@
       "gradleFile": "app/build.gradle.kts",
       "releaseNotes": "app/src/main/play/release-notes",
       "listings": "app/src/main/play/listings",
+      "details": { "contactEmail": "pascalpaternina@gmail.com", "contactWebsite": "https://apps.josepaternina.com/productividad/" },
       "languages": ["en-US", "es-ES", "fr-FR", "de-DE", "pt-PT"]
     }
   }
